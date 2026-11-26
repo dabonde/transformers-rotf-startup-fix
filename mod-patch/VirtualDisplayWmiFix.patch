@@ -1,0 +1,14 @@
+#engine
+
+	#patch [Virtual Display WMI Crash Fix]
+		INT exe = ModuleBase ( "Transformers2.exe", True )
+		INT nModuleSize = ModuleSize ( "Transformers2.exe" )
+		INT WMI = Find ( HEX 'CC CC CC CC CC CC CC CC CC CC CC CC CC CC 83 EC 14 83 78 08 00 74 24 8B 40 08', exe, nModuleSize)
+		IF INT WMI != 0
+			HEX @WMI = HEX '66 83 3C 24 08 75 34 8B 4C 24 08 EB 36'
+			HEX @(WMI + 0x32) = HEX '85 C0 78 05 EB C8 90 90 90'
+			HEX @(WMI + 0x43) = HEX 'E3 F6 90 90'
+		END
+	#/patch
+
+#/engine
